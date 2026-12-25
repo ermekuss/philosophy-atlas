@@ -72,7 +72,7 @@ function page(l) {
 
   const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-tz="${x.tz}" data-until="${x.until}"${x.from ? ` data-from="${x.from}"` : ''}>
 <p class="time" aria-hidden="true"></p>
-<div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span><span class="day"></span></span></button>
+<div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span></span></button>
 <h2>${ext(x.url, T(x.title))}</h2>
 <p>${esc(when(x))}, ${esc(T(x.src))}</p></div>
 </article>`;
@@ -151,7 +151,7 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${x === '
 <script defer src="${up}assets/globe.js?${ver('assets/globe.js')}"></script>
 <script defer src="${up}assets/app.js?${ver('assets/app.js')}"></script>
 </head>
-<body data-light="${esc(t.light)}" data-dark="${esc(t.dark)}" data-home="${esc({ kk: 'Алматы', ru: 'Алматы', en: 'Almaty' }[l])}">
+<body data-home="${esc({ kk: 'Алматы', ru: 'Алматы', en: 'Almaty' }[l])}">
 <a class="skip" href="#news">${esc(t.skip)}</a>
 <div class="wrap">
 <header>

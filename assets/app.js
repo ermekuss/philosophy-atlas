@@ -124,7 +124,6 @@
     var now = new Date();
     items.forEach(function (x) {
       try { $('.time', x.el).textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: x.tz, hour: '2-digit', minute: '2-digit' }).format(now); } catch (e) {}
-      if (G) $('.day', x.el).textContent = ', ' + (G.dark(x.ll, now) ? body.dataset.dark : body.dataset.light);
       x.el.classList.toggle('on', x.i === sel); $('.where', x.el).setAttribute('aria-pressed', x.i === sel);
     });
   }
