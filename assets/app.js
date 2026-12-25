@@ -36,7 +36,7 @@
 
   var G = window.PhiloGlobe, box = $('#globe'), svg = $('svg', box), NS = 'http://www.w3.org/2000/svg';
   var items = list.map(function (e, i) {
-    return { el: e, i: i, ll: e.dataset.ll.split(',').map(Number), tz: e.dataset.tz, ev: e.classList.contains('ev'), place: $('.pl', e).textContent };
+    return { el: e, i: i, ll: e.dataset.ll.split(',').map(Number), ev: e.classList.contains('ev'), place: $('.pl', e).textContent };
   });
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var home = [76.93, 43.24], rot = [72, 34], sel = items.length ? 0 : -1, raf = 0, points = [], paths = {}, width = 0;
@@ -120,10 +120,8 @@
     paths.grat.setAttribute('d', d.grat); paths.n1.setAttribute('d', d.n1); paths.n2.setAttribute('d', d.n2); paths.n3.setAttribute('d', d.n3);
     layout(d);
   }
-  function clock() {
-    var now = new Date();
+  function mark() {
     items.forEach(function (x) {
-      try { $('.time', x.el).textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: x.tz, hour: '2-digit', minute: '2-digit' }).format(now); } catch (e) {}
       x.el.classList.toggle('on', x.i === sel); $('.where', x.el).setAttribute('aria-pressed', x.i === sel);
     });
   }
@@ -134,7 +132,7 @@
     var f = G.tween(rot, to), t0 = performance.now();
     (function step(t) { var k = Math.max(0, Math.min(1, (t - t0) / 900)); rot = f(1 - Math.pow(1 - k, 3)); draw(); if (k < 1) raf = requestAnimationFrame(step); })(t0);
   }
-  function pick(i) { sel = i; clock(); fly(items[i].ll); }
+  function pick(i) { sel = i; mark(); fly(items[i].ll); }
 
   items.forEach(function (x) {
     $('.where', x.el).addEventListener('click', function () {
@@ -160,6 +158,6 @@
     $('#right').addEventListener('click', function () { fly([rot[0] + 45, rot[1] / .8]); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); draw(); }, 120); });
   }
-  clock();
-  setInterval(function () { clock(); draw(); }, 30000);
+  mark();
+  setInterval(draw, 30000);
 })();

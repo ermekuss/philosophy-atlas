@@ -70,11 +70,14 @@ function page(l) {
   const ext = (href, title) => `<a href="${String(href).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" target="_blank" rel="noopener">${esc(title)}</a>`;
   const when = (x) => (x.start ? range(l, x.start, x.end) : short(l, x.date));
 
-  const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-tz="${x.tz}" data-until="${x.until}"${x.from ? ` data-from="${x.from}"` : ''}>
-<p class="time" aria-hidden="true"></p>
-<div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span></span></button>
+  const where = (x) => T(x.place) + (x.country ? `, ${T(x.country)}` : '');
+  const leaf = (x) => { const [y, m, a] = ymd(x.start || x.date), [y2, m2, b] = ymd(x.end || x.start || x.date); return [y === y2 && m === m2 && a !== b ? `${a}-${b}` : a, M[l][m - 1]]; };
+
+  const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-until="${x.until}"${x.from ? ` data-from="${x.from}"` : ''}>
+<p class="cal"${x.ev ? ' aria-hidden="true"' : ''}><b>${esc(leaf(x)[0])}</b> <span>${esc(leaf(x)[1])}</span></p>
+<div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span>${x.country ? `, ${esc(T(x.country))}` : ''}</span></button>
 <h2>${ext(x.url, T(x.title))}</h2>
-<p>${esc(when(x))}, ${esc(T(x.src))}</p></div>
+<p>${x.ev ? `${esc(when(x))}, ` : ''}${esc(T(x.src))}</p></div>
 </article>`;
 
   const states = (n) => { const s = t.states, i = l === 'ru' ? (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2) : l === 'en' ? (n === 1 ? 0 : 1) : 0; return fill(s[i], { n }); };
@@ -91,7 +94,7 @@ function page(l) {
 <div class="map"><img src="${up}assets/maps/${r.id}-${v}.svg" width="${W}" height="${H}" loading="lazy" alt="${esc(fill(t.map, { r: r.name[l] }))}">
 ${placeLabels(r, v, W, H, pts, l).map((p) => `<i style="left:${(p.x / W * 100).toFixed(1)}%;top:${(p.y / H * 100).toFixed(1)}%" data-until="${p.u}"></i><b style="left:${p.lx.toFixed(1)}%;top:${p.ly.toFixed(1)}%" data-until="${p.u}">${esc(p.place[l])}</b>`).join('\n')}</div>
 <div class="arts">
-${mix.map((x) => `<article data-until="${x.start ? x.end : add(x.date, NEWS_REGION)}"><h4>${ext(x.url, T(x.title))}</h4><p>${esc(T(x.place))}, ${esc(when(x))}, ${esc(T(x.src))}</p></article>`).join('\n')}
+${mix.map((x) => `<article data-until="${x.start ? x.end : add(x.date, NEWS_REGION)}"><h4>${ext(x.url, T(x.title))}</h4><p>${esc(where(x))}, ${esc(when(x))}, ${esc(T(x.src))}</p></article>`).join('\n')}
 </div>
 </section>`; }).join('\n')}\n</div>`).join('\n');
   const small = rest.map(({ r }) => {

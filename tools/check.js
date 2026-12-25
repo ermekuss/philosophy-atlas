@@ -21,6 +21,9 @@ const spot = (x) => {
   if (!Array.isArray(x.ll) || Math.abs(x.ll[0]) > 180 || Math.abs(x.ll[1]) > 90) say(x.id, 'координаты: [долгота, широта]');
   try { new Intl.DateTimeFormat('ru', { timeZone: x.tz }); if (!x.tz) throw 0; } catch (e) { say(x.id, `часовой пояс ${x.tz}`); }
   text(x, 'place'); text(x, 'title'); text(x, 'src', true);
+  if (x.country) text(x, 'country');
+  else if (!x.place || !/Гонконг|Тайвань|Тайбэй|Косово|Приштина|Сингапур/.test(x.place.ru)) say(x.id, 'нет country {kk, ru, en} – страна после города');
+  if (x.place && /,/.test(x.place.ru)) say(x.id, 'в place только город, страна – в country');
 };
 const now = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
 if (!isDay(D.updated) || D.updated > now) say('updated', D.updated);
