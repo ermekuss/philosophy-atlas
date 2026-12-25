@@ -29,9 +29,12 @@
   });
   var kz = $('#kz'); if (kz && !$('.papers article')) kz.remove();
 
-  var LIST = 8, list = $$('.item');
-  list.slice(LIST).forEach(function (e) { e.remove(); });
-  list = list.slice(0, LIST);
+  $$('.group').forEach(function (g) {
+    var a = $$('.item', g);
+    a.slice(5).forEach(function (e) { e.remove(); });
+    if (!a.length) g.remove();
+  });
+  var list = $$('.item');
   if (!list.length) $('.none').hidden = false;
 
   var G = window.PhiloGlobe, box = $('#globe'), svg = $('svg', box), NS = 'http://www.w3.org/2000/svg';

@@ -39,7 +39,6 @@ const globe = [
   ...live.news.filter((n) => add(n.date, NEWS_GLOBE) >= today).map((n) => ({ ...n, until: add(n.date, NEWS_GLOBE) })),
   ...live.events.map((e) => ({ ...e, ev: 1, from: add(e.start, -EVENT_AHEAD), until: e.end })).filter((e) => e.from <= add(today, 7))
 ];
-const LIST = 8;
 const papers = D.papers.filter((p) => add(p.added, PAPER_DAYS) >= today);
 
 const rad = Math.PI / 180;
@@ -76,7 +75,7 @@ function page(l) {
   const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-until="${x.until}"${x.from ? ` data-from="${x.from}"` : ''}>
 <p class="cal"${x.ev ? ' aria-hidden="true"' : ''}><b>${esc(leaf(x)[0])}</b> <span>${esc(leaf(x)[1])}</span></p>
 <div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span>${x.country ? `, ${esc(T(x.country))}` : ''}</span></button>
-<h2>${ext(x.url, T(x.title))}</h2>
+<h3>${ext(x.url, T(x.title))}</h3>
 <p>${x.ev ? `${esc(when(x))}, ` : ''}${esc(T(x.src))}</p></div>
 </article>`;
 
@@ -170,7 +169,10 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${x === '
 <div class="turn"><button type="button" id="left" aria-label="${esc(t.left)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><p>${esc(t.legend)}</p><button type="button" id="right" aria-label="${esc(t.right)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
 </div>
 <div id="news">
-${globe.slice(0, 60).map(item).join('\n')}
+${[[t.past, globe.filter((x) => !x.ev)], [t.ahead, globe.filter((x) => x.ev)]].filter((g) => g[1].length).map(([h, a]) => `<section class="group">
+<h2>${esc(h)}</h2>
+${a.slice(0, 30).map(item).join('\n')}
+</section>`).join('\n')}
 <p class="none" hidden>${esc(t.none)}</p>
 </div>
 </div>
