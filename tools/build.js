@@ -155,7 +155,7 @@ ${LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${x === '
 <a class="skip" href="#news">${esc(t.skip)}</a>
 <div class="wrap">
 <header>
-<p class="by"><span>${esc(t.author)} <a href="https://ermekuss.github.io/blog/">${esc(t.name)}</a>.</span> <span>${esc(t.made)}</span></p>
+<p class="by"><span>${esc(t.author)} <a href="https://ermekuss.github.io/blog/">${esc(t.name)}</a>.</span> <span>${esc(t.made)}.</span></p>
 <div class="langs" role="group" aria-label="${esc(t.lang)}">${LANGS.map((x) => `<a href="${href(x)}" lang="${x}" hreflang="${x}" title="${fullNames[x]}"${x === l ? ' aria-current="true"' : ''}>${names[x]}</a>`).join('')}</div>
 <nav aria-label="${esc(t.menu)}">${nav.map(([h, n]) => `<a href="${h}">${esc(t.nav[n])}</a>`).join('')}</nav>
 </header>
