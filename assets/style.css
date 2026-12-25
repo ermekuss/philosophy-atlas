@@ -56,11 +56,11 @@ h1{margin:6px 0 0 -.04em;font:500 clamp(48px,11.2vw,160px)/.98 var(--serif);lett
 .tag{margin-top:clamp(12px,1.7vw,24px);font:400 clamp(21px,2.35vw,33px)/1.22 var(--serif);letter-spacing:-.015em}
 
 .first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:28px 48px;align-items:start;margin-top:clamp(20px,3vw,42px)}
-#globe{position:relative;aspect-ratio:1;max-width:870px;margin:0 auto}
+#globe{position:relative;touch-action:pan-y;cursor:grab;aspect-ratio:1;max-width:870px;margin:0 auto}
 @media(min-width:1021px){.gl{position:sticky;top:12px}}
 #globe svg{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #globe svg:active{cursor:grabbing}
-#globe button{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:none}
+#globe button{touch-action:pan-y;position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:none}
 #globe button:before{content:"";display:block;width:16px;height:16px;margin:8px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
 #globe button.ev:before{border-radius:0;transform:rotate(45deg) scale(.86)}
 #globe button.on{z-index:2}

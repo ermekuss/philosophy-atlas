@@ -146,14 +146,17 @@
   if (G) {
     setup(); draw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); draw(); });
-    var drag = null, busyDraw = false;
-    svg.addEventListener('pointerdown', function (e) { cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, r: rot, k: 115 / width }; try { svg.setPointerCapture(e.pointerId); } catch (x) {} });
-    svg.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      rot = [drag.r[0] - (e.clientX - drag.x) * drag.k, Math.max(-60, Math.min(60, drag.r[1] + (e.clientY - drag.y) * drag.k))];
+    var drag = null, busyDraw = false, moved = false;
+    box.addEventListener('pointerdown', function (e) { moved = false; if (e.button) return; cancelAnimationFrame(raf); drag = { x: e.clientX, y: e.clientY, r: rot, k: 115 / width, id: e.pointerId }; });
+    box.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved) { if (Math.abs(dx) + Math.abs(dy) < 6) return; moved = true; try { box.setPointerCapture(e.pointerId); } catch (x) {} }
+      rot = [drag.r[0] - dx * drag.k, Math.max(-60, Math.min(60, drag.r[1] + dy * drag.k))];
       if (!busyDraw) { busyDraw = true; requestAnimationFrame(function () { busyDraw = false; draw(); }); }
     });
-    ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { drag = null; }); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { drag = null; }); });
+    box.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     $('#left').addEventListener('click', function () { fly([rot[0] - 45, rot[1] / .8]); });
     $('#right').addEventListener('click', function () { fly([rot[0] + 45, rot[1] / .8]); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); draw(); }, 120); });
