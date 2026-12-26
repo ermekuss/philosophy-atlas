@@ -31,7 +31,8 @@
 
   $$('.group').forEach(function (g) {
     var a = $$('.item', g);
-    a.slice(5).forEach(function (e) { e.remove(); });
+    var pin = a.filter(function (e) { return 'pin' in e.dataset; });
+    a.filter(function (e) { return !('pin' in e.dataset); }).slice(5 - pin.length).forEach(function (e) { e.remove(); });
     if (!a.length) g.remove();
   });
   var list = $$('.item');

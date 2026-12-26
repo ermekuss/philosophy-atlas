@@ -37,7 +37,7 @@ const live = {
 };
 const globe = [
   ...live.news.filter((n) => add(n.date, NEWS_GLOBE) >= today).map((n) => ({ ...n, until: add(n.date, NEWS_GLOBE) })),
-  ...live.events.map((e) => ({ ...e, ev: 1, from: add(e.start, -EVENT_AHEAD), until: e.end })).filter((e) => e.from <= add(today, 7))
+  ...live.events.map((e) => ({ ...e, ev: 1, from: e.pin ? '' : add(e.start, -EVENT_AHEAD), until: e.end })).filter((e) => e.from <= add(today, 7))
 ];
 const papers = D.papers.filter((p) => add(p.added, PAPER_DAYS) >= today);
 
@@ -72,7 +72,7 @@ function page(l) {
   const where = (x) => T(x.place) + (x.country ? `, ${T(x.country)}` : '');
   const leaf = (x) => { const [y, m, a] = ymd(x.start || x.date), [y2, m2, b] = ymd(x.end || x.start || x.date); return [y === y2 && m === m2 && a !== b ? `${a}-${b}` : a, M[l][m - 1]]; };
 
-  const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-until="${x.until}"${x.from ? ` data-from="${x.from}"` : ''}>
+  const item = (x) => `<article class="item${x.ev ? ' ev' : ''}" data-id="${x.id}" data-ll="${x.ll.join(',')}" data-until="${x.until}"${x.pin ? ' data-pin' : ''}${x.from ? ` data-from="${x.from}"` : ''}>
 <p class="cal"${x.ev ? ' aria-hidden="true"' : ''}><b>${esc(leaf(x)[0])}</b> <span>${esc(leaf(x)[1])}</span></p>
 <div><button type="button" class="where" aria-label="${esc(T(x.place))}: ${esc(t.show)}"><i class="mark"></i><span><span class="pl">${esc(T(x.place))}</span>${x.country ? `, ${esc(T(x.country))}` : ''}</span></button>
 <h3>${ext(x.url, T(x.title))}</h3>
@@ -112,7 +112,7 @@ ${papers.map((p) => `<article data-c="${p.country}"${p.country === lands[0] ? ' 
 </div>`;
 
   const g = D.registry, blog = 'https://ermekuss.github.io/blog/kerek/', one = g.countries % 10 === 1 && g.countries % 100 !== 11;
-  const dl = D.deadlines.filter((d) => d.until >= today).sort((a, b) => a.until.localeCompare(b.until)).slice(0, 4);
+  const dl = D.deadlines.filter((d) => d.until >= today).sort((a, b) => !!b.pin - !!a.pin || a.until.localeCompare(b.until)).slice(0, 4).sort((a, b) => a.until.localeCompare(b.until));
   const pc = D.podcasts.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const box = (id, tone, h, arts) => `<section id="${id}" class="box" style="--bg:${TONE[tone][0]};--ink:${TONE[tone][1]}"><h2>${esc(h)}</h2>\n${arts.join('\n')}\n</section>`;
